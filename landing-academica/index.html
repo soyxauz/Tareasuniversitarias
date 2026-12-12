@@ -1,89 +1,79 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-EC">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trabajos Universitarios Profesionales — PDF, Canva y Excel</title>
-  <meta name="description" content="Servicio profesional de redacción académica, presentaciones y hojas de cálculo. Entregas puntuales, formato impecable y 100% confidencial.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>AcadPro | Asesoría universitaria y presentaciones en Ecuador</title>
+  <meta name="description" content="Asesoría universitaria, redacción y revisión de textos, bibliografía y diseño de presentaciones. Atención en línea desde Portoviejo. Cotiza con AcadPro por WhatsApp.">
+  <meta name="theme-color" content="#0B0F19">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AcadPro | Asesoría universitaria en Ecuador">
+  <meta property="og:description" content="Revisión de textos, bibliografía y presentaciones. Atención en línea y cotización por WhatsApp.">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
 
-  <!-- Background layers -->
-  <canvas id="particleCanvas"></canvas>
-
-  <div class="aurora" aria-hidden="true">
-    <div class="aurora__beam aurora__beam--1"></div>
-    <div class="aurora__beam aurora__beam--2"></div>
-    <div class="aurora__beam aurora__beam--3"></div>
-  </div>
-
-  <div class="grain" aria-hidden="true"></div>
-  <div class="mouse-glow" id="mouseGlow"></div>
-  <div class="scroll-progress" id="scrollProgress"></div>
+  <svg class="icon-library" aria-hidden="true" focusable="false">
+    <symbol id="whatsapp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  </svg>
+  <a href="#contenido" class="skip-link">Ir al contenido</a>
 
   <!-- Navbar -->
   <nav class="navbar" id="navbar" role="navigation" aria-label="Navegación principal">
     <div class="navbar__inner">
-      <a href="#top" class="navbar__brand" aria-label="AcadPro — Inicio" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+      <a href="#hero" class="navbar__brand" aria-label="AcadPro, inicio">
         <div class="navbar__brand-icon" aria-hidden="true">A</div>
         AcadPro
       </a>
-      
+
       <div class="navbar__menu">
-        <a href="#" class="navbar__btn" id="btn-open-calc">
+        <a href="#contacto" class="navbar__btn" id="btn-open-calc" data-dialog="calcModal" aria-haspopup="dialog">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="12" y1="14" x2="12" y2="14"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="12" y1="10" x2="12" y2="10"/><line x1="8" y1="10" x2="8" y2="10"/></svg>
-          Cotización rápida
+          Cotizar
         </a>
-        <a href="#" class="navbar__link" id="btn-open-benefits">Beneficios</a>
+        <a href="#servicios" class="navbar__link" id="btn-open-benefits" data-dialog="benefitsModal" aria-haspopup="dialog">Beneficios</a>
+        <a href="https://wa.me/593960957348?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20AcadPro.%20Esto%20es%20lo%20que%20necesito%3A%20" target="_blank" rel="noopener noreferrer" class="navbar__whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp-icon"/></svg> WhatsApp</a>
       </div>
 
     </div>
   </nav>
 
-  <div class="section-wrap">
+  <main id="contenido" class="section-wrap" tabindex="-1">
 
   <!-- Hero -->
   <section class="hero" id="hero">
-    <div class="hero__grid"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
     <div class="hero__content">
-      <div class="hero__badge reveal">
+      <div class="hero__badge">
         <span class="hero__badge-dot"></span>
-        Servicio Académico Profesional
+        Portoviejo · Atención en línea en Ecuador
       </div>
-      <h1 class="reveal">Cero estrés,<br><span class="gradient-text underline-anim">mejores notas.</span></h1>
-      <p class="hero__subtitle reveal">
-        Nos encargamos de tus trabajos universitarios y proyectos virtuales en PDF, Canva y Excel.
-        Entregas puntuales, formato impecable y total confidencialidad.
+      <h1>Asesoría universitaria<br><span class="gradient-text">a tu medida</span></h1>
+      <p class="hero__subtitle">
+        Redacción y revisión de textos, informes en Word o PDF, bibliografía, diapositivas e infografías.
       </p>
-      <div class="hero__cta-group reveal">
-        <a href="https://wa.me/593960957348?text=Buenas,%20quiero%20cotizar%20una%20tarea" target="_blank" rel="noopener noreferrer" class="btn-primary" id="hero-cta">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Cotizar mi trabajo por WhatsApp
+      <div class="hero__cta-group">
+        <a href="https://wa.me/593960957348?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20AcadPro.%20Esto%20es%20lo%20que%20necesito%3A%20" target="_blank" rel="noopener noreferrer" class="btn-primary" id="hero-cta">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp-icon"/></svg>
+          Cotizar por WhatsApp
         </a>
         <p class="hero__trust">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          Respuesta en menos de 15 minutos • 100% Confidencial
+          Atención por WhatsApp · 100 % confidencial
         </p>
       </div>
       <div class="hero__stats">
         <div class="hero__stat">
-          <div class="hero__stat-number" data-target="3000" data-suffix="+">0</div>
+          <div class="hero__stat-number">3.000+</div>
           <div class="hero__stat-label">Trabajos entregados</div>
         </div>
         <div class="hero__stat">
-          <div class="hero__stat-number" data-target="98" data-suffix="%">0</div>
+          <div class="hero__stat-number">98 %</div>
           <div class="hero__stat-label">Clientes satisfechos</div>
         </div>
         <div class="hero__stat">
-          <div class="hero__stat-number" data-target="15" data-suffix="min">0</div>
+          <div class="hero__stat-number">15 min</div>
           <div class="hero__stat-label">Tiempo de respuesta</div>
         </div>
       </div>
@@ -101,21 +91,21 @@
   <section class="steps" id="como-funciona">
     <div class="container">
       <div class="steps__header">
-        <span class="section-label reveal">Proceso Simple</span>
-        <h2 class="section-title reveal">Cómo funciona nuestro servicio</h2>
+        <span class="section-label">Proceso Simple</span>
+        <h2 class="section-title">Cómo funciona nuestro servicio</h2>
       </div>
       <div class="steps__grid">
-        <div class="step-card reveal">
+        <div class="step-card">
           <div class="step-card__num">1</div>
           <h3>Envías tu rúbrica</h3>
           <p>Nos compartes por WhatsApp las indicaciones de la tarea y la fecha límite.</p>
         </div>
-        <div class="step-card reveal">
+        <div class="step-card">
           <div class="step-card__num">2</div>
           <h3>Recibes la cotización</h3>
           <p>Te enviamos el costo y la propuesta de trabajo de forma inmediata.</p>
         </div>
-        <div class="step-card reveal">
+        <div class="step-card">
           <div class="step-card__num">3</div>
           <h3>Desarrollo y entrega</h3>
           <p>Elaboramos el documento alineado a la normativa y te lo entregamos a tiempo.</p>
@@ -128,14 +118,14 @@
   <section class="showcase" id="servicios">
     <div class="container">
       <div class="showcase__header">
-        <span class="section-label reveal">Nuestros Servicios</span>
-        <h2 class="section-title reveal">Todo lo que necesitas, resuelto.</h2>
-        <p class="section-subtitle reveal">Dominamos las herramientas que tu universidad exige. Cada entrega pasa por control de calidad antes de llegar a tus manos.</p>
+        <span class="section-label">Nuestros Servicios</span>
+        <h2 class="section-title">Servicios académicos</h2>
+        <p class="section-subtitle">Consulta por el formato que piden en tu universidad, desde un documento para entregar hasta una presentación para exponer.</p>
       </div>
 
       <!-- PDF Block -->
-      <div class="showcase__block" id="pdf" style="scroll-margin-top: 100px;">
-        <div class="showcase__text reveal">
+      <div class="showcase__block" id="pdf">
+        <div class="showcase__text">
           <span class="showcase__text-label showcase__text-label--pdf">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9.5 8.5c0 .8-.7 1.5-1.5 1.5H7v2H5.5V9H8c.8 0 1.5.7 1.5 1.5v1zm5 2c0 .8-.7 1.5-1.5 1.5h-2.5V9H13c.8 0 1.5.7 1.5 1.5v3zm3.5-3.5h-3v5h1.5v-2h1.5V11h-1.5v-1h1.5V8.5zM7 10.5h1v1H7v-1zm4.5 0h1v3h-1v-3z"/>
@@ -150,18 +140,18 @@
             <li><span class="check">✓</span> Revisión de estilo y ortografía</li>
           </ul>
         </div>
-        <div class="showcase__image-wrapper parallax-container" id="showcase-img-1">
+        <div class="showcase__image-wrapper">
           <div class="showcase__image-tag showcase__image-tag--pdf">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9.5 8.5c0 .8-.7 1.5-1.5 1.5H7v2H5.5V9H8c.8 0 1.5.7 1.5 1.5v1zm5 2c0 .8-.7 1.5-1.5 1.5h-2.5V9H13c.8 0 1.5.7 1.5 1.5v3zm3.5-3.5h-3v5h1.5v-2h1.5V11h-1.5v-1h1.5V8.5zM7 10.5h1v1H7v-1zm4.5 0h1v3h-1v-3z"/></svg>
             PDF Format
           </div>
-          <img src="https://img.icons8.com/color/512/pdf.png" alt="Informe académico en PDF" loading="lazy" class="parallax-image">
+          <img src="pdf.svg" width="512" height="512" alt="" loading="lazy" decoding="async">
         </div>
       </div>
 
       <!-- Canva Block -->
-      <div class="showcase__block" id="canva" style="scroll-margin-top: 100px;">
-        <div class="showcase__text reveal">
+      <div class="showcase__block" id="canva">
+        <div class="showcase__text">
           <span class="showcase__text-label showcase__text-label--canva">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5c-2.49 0-4.5-2.01-4.5-4.5S8.51 7.5 11 7.5c1.47 0 2.77.71 3.58 1.81l-1.43 1.05C12.65 9.68 11.89 9.25 11 9.25c-1.52 0-2.75 1.23-2.75 2.75s1.23 2.75 2.75 2.75c.89 0 1.65-.43 2.15-1.11l1.43 1.05C13.77 15.79 12.47 16.5 11 16.5z"/>
@@ -176,18 +166,18 @@
             <li><span class="check">✓</span> Diseño visual alineado a tu marca</li>
           </ul>
         </div>
-        <div class="showcase__image-wrapper parallax-container" id="showcase-img-2">
+        <div class="showcase__image-wrapper">
           <div class="showcase__image-tag showcase__image-tag--canva">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5c-2.49 0-4.5-2.01-4.5-4.5S8.51 7.5 11 7.5c1.47 0 2.77.71 3.58 1.81l-1.43 1.05C12.65 9.68 11.89 9.25 11 9.25c-1.52 0-2.75 1.23-2.75 2.75s1.23 2.75 2.75 2.75c.89 0 1.65-.43 2.15-1.11l1.43 1.05C13.77 15.79 12.47 16.5 11 16.5z"/></svg>
             Canva Slides
           </div>
-          <img src="https://img.icons8.com/color/512/canva.png" alt="Diapositivas en Canva" loading="lazy" class="parallax-image">
+          <img src="canva.svg" width="512" height="512" alt="" loading="lazy" decoding="async">
         </div>
       </div>
 
       <!-- Word Block -->
-      <div class="showcase__block" id="word" style="scroll-margin-top: 100px;">
-        <div class="showcase__text reveal">
+      <div class="showcase__block" id="word">
+        <div class="showcase__text">
           <span class="showcase__text-label showcase__text-label--word">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M16 2H8C6.9 2 6 2.9 6 4v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 15H9v-2h6v2zm3-4H9v-2h9v2zm0-4H9V7h9v2zM14 8V3.5L18.5 8H14z"/>
@@ -202,12 +192,14 @@
             <li><span class="check">✓</span> Cero plagio garantizado</li>
           </ul>
         </div>
-        <div class="showcase__image-wrapper parallax-container" id="showcase-img-3">
+        <div class="showcase__image-wrapper">
           <div class="showcase__image-tag showcase__image-tag--word">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 2H8C6.9 2 6 2.9 6 4v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 15H9v-2h6v2zm3-4H9v-2h9v2zm0-4H9V7h9v2zM14 8V3.5L18.5 8H14z"/></svg>
             Word Docs
           </div>
-          <img src="https://img.icons8.com/color/512/microsoft-word-2019--v2.png" alt="Documento en Microsoft Word" loading="lazy" class="parallax-image">
+          <div class="showcase__word-mark" aria-hidden="true"><svg width="96" height="96" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 2H8C6.9 2 6 2.9 6 4v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 15H9v-2h6v2zm3-4H9v-2h9v2zm0-4H9V7h9v2zM14 8V3.5L18.5 8H14z"/>
+            </svg></div>
         </div>
       </div>
     </div>
@@ -224,40 +216,53 @@
   <section class="portfolio" id="portafolio">
     <div class="container">
       <div class="portfolio__header">
-        <span class="section-label reveal">Resultados Reales</span>
-        <h2 class="section-title reveal">Nuestro Trabajo Habla por Sí Solo</h2>
-        <p class="section-subtitle reveal">Visualiza transformaciones reales de documentos y presentaciones, y lee lo que dicen de nosotros.</p>
+        <span class="section-label">Resultados Reales</span>
+        <h2 class="section-title">Nuestro Trabajo Habla por Sí Solo</h2>
+        <p class="section-subtitle">Visualiza transformaciones reales de documentos y presentaciones, y lee lo que dicen de nosotros.</p>
       </div>
       <div class="portfolio-group">
-        <h3 class="portfolio-group__title reveal">Transformación: Antes y Después</h3>
-        <div class="portfolio__gallery portfolio__gallery--small reveal">
-          <div class="portfolio__item" data-lightbox="Antes.jpeg"><img src="Antes.jpeg" alt="Antes" loading="lazy"></div>
-          <div class="portfolio__item" data-lightbox="Despues.jpeg"><img src="Despues.jpeg" alt="Después" loading="lazy"></div>
+        <h3 class="portfolio-group__title">Transformación: Antes y Después</h3>
+        <div class="portfolio__gallery portfolio__gallery--small">
+          <a class="portfolio__item" href="Antes.jpeg" aria-label="Ampliar muestra de un documento antes de la edición" aria-haspopup="dialog">
+            <img src="Antes-mini.jpeg" width="720" height="301" alt="Muestra de un documento antes de la edición" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio__item" href="Despues.jpeg" aria-label="Ampliar muestra del mismo documento después de la edición" aria-haspopup="dialog">
+            <img src="Despues-mini.jpeg" width="720" height="302" alt="Muestra del mismo documento después de la edición" loading="lazy" decoding="async">
+          </a>
         </div>
       </div>
 
       <div class="portfolio-group" style="margin-top: 3.5rem;">
-        <h3 class="portfolio-group__title reveal">Lo que dicen nuestros clientes</h3>
-        <div class="portfolio__gallery portfolio__gallery--small reveal">
-          <div class="portfolio__item" data-lightbox="1.jpeg"><img src="1.jpeg" alt="Testimonio 1" loading="lazy"></div>
-          <div class="portfolio__item" data-lightbox="2.jpeg"><img src="2.jpeg" alt="Testimonio 2" loading="lazy"></div>
-          <div class="portfolio__item" data-lightbox="3.jpeg"><img src="3.jpeg" alt="Testimonio 3" loading="lazy"></div>
-          <div class="portfolio__item" data-lightbox="4.jpeg"><img src="4.jpeg" alt="Testimonio 4" loading="lazy"></div>
-          <div class="portfolio__item" data-lightbox="5.jpeg"><img src="5.jpeg" alt="Testimonio 5" loading="lazy"></div>
+        <h3 class="portfolio-group__title">Lo que dicen nuestros clientes</h3>
+        <div class="portfolio__gallery portfolio__gallery--small">
+          <a class="portfolio__item" href="1.jpeg" aria-label="Ampliar testimonio de cliente 1" aria-haspopup="dialog">
+            <img src="1-mini.jpeg" width="420" height="188" alt="Testimonio de cliente 1" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio__item" href="2.jpeg" aria-label="Ampliar testimonio de cliente 2" aria-haspopup="dialog">
+            <img src="2-mini.jpeg" width="420" height="193" alt="Testimonio de cliente 2" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio__item" href="3.jpeg" aria-label="Ampliar testimonio de cliente 3" aria-haspopup="dialog">
+            <img src="3-mini.jpeg" width="420" height="598" alt="Testimonio de cliente 3" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio__item" href="4.jpeg" aria-label="Ampliar testimonio de cliente 4" aria-haspopup="dialog">
+            <img src="4-mini.jpeg" width="420" height="504" alt="Testimonio de cliente 4" loading="lazy" decoding="async">
+          </a>
+          <a class="portfolio__item" href="5.jpeg" aria-label="Ampliar testimonio de cliente 5" aria-haspopup="dialog">
+            <img src="5-mini.jpeg" width="420" height="635" alt="Testimonio de cliente 5" loading="lazy" decoding="async">
+          </a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Calculator Modal -->
-  <div class="benefits-modal" id="calcModal" aria-hidden="true" role="dialog">
-    <div class="benefits-modal__backdrop"></div>
-    <div class="benefits-modal__content" data-lenis-prevent>
-      <button class="benefits-modal__close" id="closeCalc" aria-label="Cerrar">&times;</button>
-      <div class="calculator__box" style="margin:0 auto; padding:1.5rem; box-shadow:none; border:none; background:transparent; backdrop-filter:none; max-width:700px;">
-        <div class="calculator__header" style="margin-bottom:1rem;">
-          <h2 style="color:#fff; font-size:1.5rem; margin-bottom:0.25rem;">Cotizador Automático Rápido</h2>
-          <p style="font-size:0.85rem; margin-bottom:0.75rem;">Calcula un valor aproximado al instante (la cotización final exacta se hace por WhatsApp).</p>
+  <dialog class="benefits-modal" id="calcModal" aria-labelledby="calc-title">
+    <div class="benefits-modal__content benefits-modal__content--quote">
+      <button class="benefits-modal__close" type="button" data-close-dialog aria-label="Cerrar cotizador">&times;</button>
+      <div class="calculator__box">
+        <div class="calculator__header">
+          <h2 id="calc-title">Cotiza tu servicio</h2>
+          <p>Calcula un estimado. Confirmamos el precio final por WhatsApp.</p>
           <div style="background: rgba(37, 211, 102, 0.1); border: 1px solid rgba(37, 211, 102, 0.2); padding: 8px 12px; border-radius: 8px; display: inline-block; text-align: left; line-height: 1.4;">
              <span style="color: #4ADE80; font-weight: 700; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 5px;">
                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
@@ -272,10 +277,10 @@
              <span style="color: var(--text2); font-size: 0.7rem;">*Aplica contratando las 4 tareas al mismo tiempo (no consecutivas). La 5ta tarea debe ser de igual complejidad.</span>
           </div>
         </div>
-        <form class="calculator__form" id="calcForm" style="gap:0.85rem;">
+        <form class="calculator__form" id="calcForm" novalidate>
           <div class="form-group">
             <label for="calc-tipo">Tipo de Trabajo</label>
-            <select id="calc-tipo">
+            <select id="calc-tipo" autofocus>
               <option value="ensayo">Ensayo / Resumen (Word)</option>
               <option value="diapositivas">Diapositivas (Canva)</option>
               <option value="diapositivas_informe">Diapositivas + Informe</option>
@@ -284,12 +289,12 @@
             </select>
           </div>
           <div class="form-group" id="grp-paginas">
-            <label for="calc-paginas" id="lbl-paginas">Número de Páginas / Diapositivas</label>
-            <input type="number" id="calc-paginas" value="1" min="1" max="200">
+            <label for="calc-paginas" id="lbl-paginas">Páginas del documento</label>
+            <input type="number" id="calc-paginas" value="1" min="1" max="200" step="1" inputmode="numeric">
           </div>
-          <div class="form-group" id="grp-informe" style="display:none;">
+          <div class="form-group" id="grp-informe" hidden>
             <label for="calc-informe">Número de Páginas (Informe)</label>
-            <input type="number" id="calc-informe" value="1" min="1" max="200">
+            <input type="number" id="calc-informe" value="1" min="1" max="200" step="1" inputmode="numeric">
           </div>
           <div class="form-group">
             <label for="calc-complejidad">Complejidad (Info y Diseño)</label>
@@ -301,41 +306,37 @@
           <div class="form-group">
             <label for="calc-urgencia">Plazo de Entrega</label>
             <select id="calc-urgencia">
-              <option value="normal">Normal (Más de 24 hrs)</option>
-              <option value="urgente">Urgente (Menos de 24 hrs)</option>
+              <option value="normal">Normal (24 horas o más)</option>
+              <option value="urgente">Urgente (menos de 24 horas)</option>
             </select>
           </div>
-          <div class="calculator__result" style="padding:1rem; margin-top:0;">
-            <span class="result-label">Costo Estimado:</span>
-            <span class="result-value" id="calc-precio">~$5.00</span>
+          <div class="calculator__result" aria-live="polite" aria-atomic="true">
+            <span class="result-label">Estimado en USD</span>
+            <span class="result-value" id="calc-precio">≈ $5.00</span>
           </div>
-          <div style="display:flex; gap:12px; justify-content:center; width:100%; grid-column: 1 / -1;">
-            <button type="button" class="btn-primary" id="btn-cotizar-calc-1" style="flex:1; padding:12px; font-size:0.95rem; justify-content:center;">
-              Cotizar (Opción 1)
-            </button>
-            <button type="button" class="btn-primary" id="btn-cotizar-calc-2" style="flex:1; padding:12px; font-size:0.95rem; justify-content:center;">
-              Cotizar (Opción 2)
-            </button>
+          <div class="calculator__actions">
+            <a href="https://wa.me/593960957348?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20AcadPro.%20Esto%20es%20lo%20que%20necesito%3A%20" data-quote-contact="593960957348" class="btn-primary" target="_blank" rel="noopener noreferrer">Enviar a WhatsApp</a>
+            <a href="https://wa.me/593968097631?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20AcadPro.%20Esto%20es%20lo%20que%20necesito%3A%20" data-quote-contact="593968097631" class="calculator__alternate" target="_blank" rel="noopener noreferrer">Contacto alternativo</a>
           </div>
         </form>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- FAQ -->
   <section class="faq" id="preguntas">
     <div class="container">
       <div class="faq__header">
-        <span class="section-label reveal">FAQ</span>
-        <h2 class="section-title reveal">Dudas Frecuentes</h2>
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">Dudas Frecuentes</h2>
       </div>
-      <div class="faq__accordion reveal">
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">¿Cómo garantizan que el trabajo no tenga plagio?</button>
+      <div class="faq__accordion">
+        <details class="faq__item" name="preguntas-acadpro">
+          <summary class="faq__question">¿Cómo garantizan que el trabajo no tenga plagio?</summary>
           <div class="faq__answer"><div class="faq__answer-inner"><p>Pasamos todos los documentos por sistemas de detección de IA y plagio y entregamos el reporte de coincidencia.</p></div></div>
-        </div>
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">¿Cómo es el proceso de pago?</button>
+        </details>
+        <details class="faq__item" name="preguntas-acadpro">
+          <summary class="faq__question">¿Cómo es el proceso de pago?</summary>
           <div class="faq__answer">
             <div class="faq__answer-inner">
               <p>Trabajos menores a $30 USD se pagan al finalizar. El agente asignado te enviará capturas de tu trabajo terminado, realizas el depósito completo y procedemos con el envío del archivo final.</p>
@@ -352,32 +353,31 @@
               </div>
             </div>
           </div>
-        </div>
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">¿Qué pasa si mi profesor me pide hacer cambios?</button>
-          <div class="faq__answer"><div class="faq__answer-inner"><p>Cuentas con revisiones e ilimitadas según la rúbrica original sin costo adicional.</p></div></div>
-        </div>
-        <div class="faq__item">
-          <button class="faq__question" aria-expanded="false">¿Con cuánto tiempo de anticipación debo cotizar?</button>
+        </details>
+        <details class="faq__item" name="preguntas-acadpro">
+          <summary class="faq__question">¿Qué pasa si mi profesor me pide hacer cambios?</summary>
+          <div class="faq__answer"><div class="faq__answer-inner"><p>Cuentas con revisiones ilimitadas según la rúbrica original, sin costo adicional.</p></div></div>
+        </details>
+        <details class="faq__item" name="preguntas-acadpro">
+          <summary class="faq__question">¿Con cuánto tiempo de anticipación debo cotizar?</summary>
           <div class="faq__answer"><div class="faq__answer-inner"><p>Aceptamos solicitudes urgentes con entregas desde 6 a 24 horas, o proyectos programados con varios días de margen.</p></div></div>
-        </div>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- Benefits Modal -->
-  <div class="benefits-modal" id="benefitsModal" aria-hidden="true" role="dialog">
-    <div class="benefits-modal__backdrop"></div>
-    <div class="benefits-modal__content" data-lenis-prevent>
-      <button class="benefits-modal__close" id="closeBenefits" aria-label="Cerrar">&times;</button>
+  <dialog class="benefits-modal" id="benefitsModal" aria-labelledby="benefits-title">
+    <div class="benefits-modal__content">
+      <button class="benefits-modal__close" type="button" data-close-dialog aria-label="Cerrar beneficios" autofocus>&times;</button>
       <section class="benefits">
         <div class="container">
           <div class="benefits__header">
             <span class="section-label">Por qué elegirnos</span>
-            <h2 class="section-title">Garantías que te dan tranquilidad</h2>
+            <h2 class="section-title" id="benefits-title">Beneficios del servicio</h2>
             <p class="section-subtitle">Cada proyecto recibe atención dedicada para que solo te preocupes por presentar y brillar.</p>
           </div>
-          <div class="benefits__grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          <div class="benefits__grid">
             <article class="benefit-card">
               <div class="benefit-card__icon">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -424,7 +424,7 @@
         </div>
       </section>
     </div>
-  </div>
+  </dialog>
 
   <!-- CTA Final -->
   <section class="cta-final" id="contacto">
@@ -433,19 +433,21 @@
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
       </div>
       <h2>¿Tienes una entrega pendiente y poco tiempo?</h2>
-      <p>Desconéctate del estrés académico y déjalo en manos de profesionales.</p>
+      <p>Envíanos qué necesitas, cuántas páginas o diapositivas son y cuándo es tu entrega.</p>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-        <a href="https://wa.me/593960957348?text=Buenas,%20quiero%20cotizar%20una%20tarea" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Opción 1
+        <a href="https://wa.me/593960957348?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20AcadPro.%20Esto%20es%20lo%20que%20necesito%3A%20" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp-icon"/></svg>
+          Cotizar por WhatsApp
         </a>
-        <a href="https://wa.me/593968097631?text=Buenas,%20quiero%20cotizar%20una%20tarea" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Opción 2
+        <a href="https://wa.me/593968097631?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20AcadPro.%20Esto%20es%20lo%20que%20necesito%3A%20" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp-icon"/></svg>
+          Contacto alternativo
         </a>
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer" id="footer">
@@ -455,27 +457,19 @@
     </div>
   </footer>
 
-  </div>
-
-  <!-- FAB WhatsApp 1 -->
-  <a href="https://wa.me/593960957348?text=Buenas,%20quiero%20cotizar%20una%20tarea" target="_blank" rel="noopener noreferrer" class="fab-wa" id="fabWa1" aria-label="WhatsApp Opción 1" style="bottom: 95px;">
-    <span class="fab-wa__tip">Asesor (Opción 1)</span>
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-  <!-- FAB WhatsApp 2 -->
-  <a href="https://wa.me/593968097631?text=Buenas,%20quiero%20cotizar%20una%20tarea" target="_blank" rel="noopener noreferrer" class="fab-wa" id="fabWa2" aria-label="WhatsApp Opción 2">
-    <span class="fab-wa__tip">Asesor (Opción 2)</span>
-    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <!-- Acceso rápido a WhatsApp en escritorio -->
+  <a href="https://wa.me/593960957348?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20con%20AcadPro.%20Esto%20es%20lo%20que%20necesito%3A%20" target="_blank" rel="noopener noreferrer" class="fab-wa" aria-label="Cotizar por WhatsApp">
+    <span class="fab-wa__tip">Cotizar por WhatsApp</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#whatsapp-icon"/></svg>
   </a>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <div class="lightbox__backdrop"></div>
-    <button class="lightbox__close" id="lightbox__close" aria-label="Cerrar imagen">&times;</button>
+  <dialog id="lightbox" class="lightbox" aria-label="Vista ampliada del portafolio">
     <div class="lightbox__content">
-      <img id="lightbox__img" src="" alt="Vista ampliada">
+      <button class="benefits-modal__close" type="button" data-close-dialog aria-label="Cerrar imagen" autofocus>&times;</button>
+      <img id="lightbox__img" alt="">
     </div>
-  </div>
+  </dialog>
 
 </body>
 </html>
